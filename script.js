@@ -80,6 +80,10 @@ transactionForm.addEventListener('submit', (e) => {
     // Form verilerini al
     const aciklama = document.getElementById('aciklama').value;
     const miktar = parseFloat(document.getElementById('miktar').value);
+    if (!Number.isFinite(miktar) || miktar <= 0) {
+        alert('Sıfırdan büyük bir tutar girin.');
+        return;
+    }
     const kategori = document.getElementById('kategori').value;
     const tarih = document.getElementById('tarih').value;
     

@@ -1,27 +1,23 @@
-# Harcama Takip Uygulaması (Expense Tracker)
-Harcama Takip Uygulaması, kullanıcıların günlük gelir ve giderlerini kolayca yönetebilmeleri için tasarlanmış, modern ve kullanıcı dostu bir web uygulamasıdır.
+# Harcama takibi
 
-##  Canlı Demo
-Uygulamayı tarayıcı üzerinden hemen denemek için: 
-[**Harcama Takip Uygulaması Canlı İzle**](https://ikraceylan1.github.io/expense-tracker/)
+[Uygulamayı tarayıcıda dene](https://ikraceylan1.github.io/expense-tracker/)
 
-##  Özellikler
-* **Anlık Bakiye Takibi:** Toplam bakiye, gelir ve giderlerinizi anlık olarak görüntüleyin.
-* **İşlem Geçmişi:** Yapılan tüm işlemleri listeleyin ve istediğinizde silin.
-* **Kategori Bazlı Analiz:** Harcamalarınızı kategorilere ayırarak nerede ne kadar harcadığınızı görün.
-* **Görsel Raporlama:** Harcama dağılımınızı grafik üzerinden takip edin.
-* **Veri Kalıcılığı:** Sayfa yenilense bile verileriniz kaybolmaz.
-* **Tam Mobil Uyumluluk:** Telefon, tablet ve masaüstü cihazlarda kusursuz görünüm.
+Gelir ve giderleri girince bakiye güncelleniyor. İşlem geçmişinde kategoriye veya işlem türüne göre filtreleme yapabilir, giderlerin dağılımını grafikte görebilirsiniz.
 
-##  Kullanılan Teknolojiler
-* **HTML5:** Sayfa yapısı ve içerik.
-* **CSS3:** Modern arayüz tasarımı, cam efekti (Glassmorphism) ve mobil uyumlu düzen.
-* **JavaScript:** Dinamik işlem yönetimi ve hesaplama mantığı.
-* **Chart.js v4:** Harcama dağılımını gösteren interaktif grafikler için.
-* **Local Storage:** Verilerin tarayıcıda saklanması için.
+Örneğin 1.000 TL gelir ve 150 TL gider ekleyin. Başlangıç bakiyesi sıfırsa kalan tutar 850 TL olmalı. Sayfayı yenilediğinizde iki işlem de listede kalır.
 
-## Kurulum
-Bu projeyi bilgisayarınıza klonlayın:
+## Bilgisayarda çalıştırma
+
+Depoyu indirin ve `index.html` dosyasını VS Code'da Live Server ile açın. Alternatif olarak Python kuruluysa proje klasöründe aşağıdaki komutu çalıştırın.
 
 ```bash
-git clone https://github.com/ikraceylan1/expense-tracker.git
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+[Yerel uygulamayı açın](http://127.0.0.1:8000). Grafik için Chart.js 4 CDN üzerinden yüklendiğinden internet bağlantısı gerekir.
+
+## Veriler nerede?
+
+[JavaScript kodu](script.js) işlemleri tarayıcının localStorage alanında `transactions` adıyla saklıyor. Demo ve yerel kopya ayrı kayıt tutar. Tarayıcının site verilerini silerseniz işlemler de silinir.
+
+[Sayfa yapısı](index.html) · [Stiller](style.css)
